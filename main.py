@@ -31,11 +31,18 @@ def entry():
     return f"{FRAME} {TRAP} {chores}. {CLOSER}"
 
 
-def main():
-    text = entry()
+def validate(text):
+    """Gate checks: one punchy message, no filler, within both caps."""
+    words = text.split()
     assert 1 <= len(text) <= CHARACTER_CAP, len(text)
-    assert len(text.split()) <= WORD_CAP, len(text.split())
+    assert 1 <= len(words) <= WORD_CAP, len(words)
     assert "\n" not in text and text.strip() == text
+    assert text.endswith(CLOSER), text
+    return text
+
+
+def main():
+    text = validate(entry())
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(text)
